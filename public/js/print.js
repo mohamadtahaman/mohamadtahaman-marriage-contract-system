@@ -1,5 +1,5 @@
 /* ============================================================
-   Print Contract - JS V32 (Perfect Arabic Text & 1 Page)
+   Print Contract - JS V40 (Native Print for PC)
 ============================================================ */
 
 const printState = {
@@ -102,77 +102,36 @@ function buildPartyBlock(party, options = {}) {
 
   if (isCenter) {
     return `
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-de">Name</span></div>
-        <div class="v-value">مركز الرسالة</div>
-      </div>
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-ar">الاسم</span></div>
-        <div class="v-value v-ar">طرف المركز</div>
-      </div>
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-de">Geburtsdatum, Ort</span><span class="cv-label-ar">الميلاد</span></div>
-        <div class="v-value">—</div>
-      </div>
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-de">Personalausweis</span><span class="cv-label-ar">رقم الهوية</span></div>
-        <div class="v-value">—</div>
-      </div>
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-de">Anschrift</span><span class="cv-label-ar">العنوان</span></div>
-        <div class="v-value">—</div>
-      </div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Name</span></div><div class="v-value">مركز الرسالة</div></div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-ar">الاسم</span></div><div class="v-value v-ar">طرف المركز</div></div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Geburtsdatum, Ort</span><span class="cv-label-ar">الميلاد</span></div><div class="v-value">—</div></div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Personalausweis</span><span class="cv-label-ar">رقم الهوية</span></div><div class="v-value">—</div></div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Anschrift</span><span class="cv-label-ar">العنوان</span></div><div class="v-value">—</div></div>
     `;
   }
 
   let html = `
-    <div class="cv-row">
-      <div class="cv-label"><span class="cv-label-de">Name</span></div>
-      <div class="v-value">${escapeHtml(p.nameDe || '—')}</div>
-    </div>
-    <div class="cv-row">
-      <div class="cv-label"><span class="cv-label-ar">الاسم</span></div>
-      <div class="v-value v-ar">${escapeHtml(p.nameAr || '—')}</div>
-    </div>
-    <div class="cv-row">
-      <div class="cv-label"><span class="cv-label-de">Geburtsdatum, Ort</span><span class="cv-label-ar">الميلاد</span></div>
-      <div class="v-value">${birthDate(p)} — ${escapeHtml(birthPlace(p)) || '—'}</div>
-    </div>
+    <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Name</span></div><div class="v-value">${escapeHtml(p.nameDe || '—')}</div></div>
+    <div class="cv-row"><div class="cv-label"><span class="cv-label-ar">الاسم</span></div><div class="v-value v-ar">${escapeHtml(p.nameAr || '—')}</div></div>
+    <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Geburtsdatum, Ort</span><span class="cv-label-ar">الميلاد</span></div><div class="v-value">${birthDate(p)} — ${escapeHtml(birthPlace(p)) || '—'}</div></div>
   `;
 
   if (showMother) {
     html += `
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-de">${isBride ? 'Ihre Mutter' : 'Seine Mutter'}</span></div>
-        <div class="v-value">${escapeHtml(p.motherNameDe || '—')}</div>
-      </div>
-      <div class="cv-row">
-        <div class="cv-label"><span class="cv-label-ar">اسم الأم</span></div>
-        <div class="v-value v-ar">${escapeHtml(p.motherNameAr || '—')}</div>
-      </div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-de">${isBride ? 'Ihre Mutter' : 'Seine Mutter'}</span></div><div class="v-value">${escapeHtml(p.motherNameDe || '—')}</div></div>
+      <div class="cv-row"><div class="cv-label"><span class="cv-label-ar">اسم الأم</span></div><div class="v-value v-ar">${escapeHtml(p.motherNameAr || '—')}</div></div>
     `;
   }
 
   html += `
-    <div class="cv-row">
-      <div class="cv-label"><span class="cv-label-de">Personalausweis</span><span class="cv-label-ar">رقم الهوية</span></div>
-      <div class="v-value">${escapeHtml(p.idNumber || '—')}</div>
-    </div>
-    <div class="cv-row">
-      <div class="cv-label"><span class="cv-label-de">Anschrift</span><span class="cv-label-ar">العنوان</span></div>
-      <div class="v-value">${escapeHtml(fullAddress(p))}</div>
-    </div>
+    <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Personalausweis</span><span class="cv-label-ar">رقم الهوية</span></div><div class="v-value">${escapeHtml(p.idNumber || '—')}</div></div>
+    <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Anschrift</span><span class="cv-label-ar">العنوان</span></div><div class="v-value">${escapeHtml(fullAddress(p))}</div></div>
   `;
   return html;
 }
 
 function buildLogoHtml() {
-  return `
-    <div class="cert-logo">
-      <img src="${printState.logoPath}" alt="Arresalah"
-           onerror="this.onerror=null; this.src='${printState.logoFallback}';">
-    </div>
-  `;
+  return `<div class="cert-logo"><img src="${printState.logoPath}" alt="Arresalah" onerror="this.onerror=null; this.src='${printState.logoFallback}';"></div>`;
 }
 
 async function fetchContract(code) {
@@ -216,9 +175,7 @@ function buildCertificate(contract) {
   return `
     <div class="cert-header">
       <div class="cert-header-photo">
-        <div class="cert-photo-box">
-          ${brideHasPhoto ? `<img src="${b.photo}" alt="Bride">` : 'صورة<br>الزوجة'}
-        </div>
+        <div class="cert-photo-box">${brideHasPhoto ? `<img src="${b.photo}" alt="Bride">` : 'صورة<br>الزوجة'}</div>
       </div>
       <div class="cert-header-center">
         ${buildLogoHtml()}
@@ -226,31 +183,19 @@ function buildCertificate(contract) {
         <div class="cert-header-title-ar">شهادة عقد زواج إسلامي</div>
       </div>
       <div class="cert-header-photo">
-        <div class="cert-photo-box">
-          ${groomHasPhoto ? `<img src="${g.photo}" alt="Groom">` : 'صورة<br>الزوج'}
-        </div>
+        <div class="cert-photo-box">${groomHasPhoto ? `<img src="${g.photo}" alt="Groom">` : 'صورة<br>الزوج'}</div>
       </div>
     </div>
 
     <div class="cert-info-strip">
       <div class="cert-info-cell">
-        <div class="info-line">
-          <span class="label-de">Turmstraße 83, 10551 Berlin</span>
-          <span class="label-ar">عنوان المركز</span>
-        </div>
+        <div class="info-line"><span class="label-de">Turmstraße 83, 10551 Berlin</span><span class="label-ar">عنوان المركز</span></div>
       </div>
       <div class="cert-info-cell">
-        <div class="info-line">
-          <span class="label-de">العنوان-Ort</span>
-          <span class="value">Arresalah e.V.</span>
-        </div>
+        <div class="info-line"><span class="label-de">العنوان-Ort</span><span class="value">Arresalah e.V.</span></div>
       </div>
       <div class="cert-info-cell">
-        <div class="info-line">
-          <span class="label-de">Datum der Eheschließung</span>
-          <span class="label-ar">تاريخ عقد الزواج</span>
-          <span class="value">${escapeHtml(contractDate)}</span>
-        </div>
+        <div class="info-line"><span class="label-de">Datum der Eheschließung</span><span class="label-ar">تاريخ عقد الزواج</span><span class="value">${escapeHtml(contractDate)}</span></div>
       </div>
     </div>
 
@@ -273,23 +218,14 @@ function buildCertificate(contract) {
               ${buildPartyBlock(w, { showMother: false })}
             ` : `
               <div class="col-subsection-title-light">بيانات الولي</div>
-              <div class="cv-row">
-                <div class="cv-label"><span class="cv-label-de">Name Der Wali</span><span class="cv-label-ar">اسم الولي</span></div>
-                <div class="v-value v-ar">الزوجة نفسها</div>
-              </div>
-              <div class="cv-row">
-                <div class="cv-label"><span class="cv-label-de">Status</span><span class="cv-label-ar">الحالة</span></div>
-                <div class="v-value">Sie selbst</div>
-              </div>
+              <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Name Der Wali</span><span class="cv-label-ar">اسم الولي</span></div><div class="v-value v-ar">الزوجة نفسها</div></div>
+              <div class="cv-row"><div class="cv-label"><span class="cv-label-de">Status</span><span class="cv-label-ar">الحالة</span></div><div class="v-value">Sie selbst</div></div>
             `}
         </div>
         <div class="wali-dowry-col">
           <div class="wd-row">
             <div class="wd-label"><span class="wd-label-de">Vertreter der Braut (Wali):</span><span class="wd-label-ar">ولي الزوجة</span></div>
-            <div class="wd-value">
-              <span class="wd-value-de">${waliIsBride ? 'Sie selbst' : 'Wali present'}</span>
-              <span class="wd-value-ar">${waliIsBride ? 'الزوجة نفسها' : 'ولي معين'}</span>
-            </div>
+            <div class="wd-value"><span class="wd-value-de">${waliIsBride ? 'Sie selbst' : 'Wali present'}</span><span class="wd-value-ar">${waliIsBride ? 'الزوجة نفسها' : 'ولي معين'}</span></div>
           </div>
           <div class="wd-row">
             <div class="wd-label"><span class="wd-label-de">Brautgabe - Vorauszahlung:</span><span class="wd-label-ar">المهر المقدم</span></div>
@@ -321,10 +257,7 @@ function buildCertificate(contract) {
     </div>
 
     <div class="cert-party-signatures">
-      <div class="party-signatures-title">
-        <span>Unterschriften der Parteien</span>
-        <span class="ar">إمضاءات الأطراف</span>
-      </div>
+      <div class="party-signatures-title"><span>Unterschriften der Parteien</span><span class="ar">إمضاءات الأطراف</span></div>
       <div class="party-signatures-grid">
         <div class="party-sig-cell"><div class="sig-label">الزوج <small>Ehemann</small></div><div class="sig-line"></div></div>
         <div class="party-sig-cell"><div class="sig-label">الزوجة <small>Ehefrau</small></div><div class="sig-line"></div></div>
@@ -343,12 +276,8 @@ function buildCertificate(contract) {
       </div>
       <div class="cert-footer-text">
         <div class="footer-title">صيغة العقد</div>
-        <div class="footer-text-ar">
-          نشهد نحن الموقعين أننا حضرنا مجلس عقد زواج شرعي وفق الشرع الإسلامي بين الزوجين سالفي الذكر وولي الزوجة والشاهدين وجمع من المسلمين على كتاب الله وسنة رسوله والمهر المسمى عاليه ونسأل الله السعادة للزوجين في الدارين والذرية الصالحة
-        </div>
-        <div class="footer-text-de">
-          Dieser Vertrag wurde nach den islamischen Ehevorschriften geschlossen und von allen Beteiligten angenommen. Beide Ehepartner bekundeten ihr Einverständnis vor Zeugen.
-        </div>
+        <div class="footer-text-ar">نشهد نحن الموقعين أننا حضرنا مجلس عقد زواج شرعي وفق الشرع الإسلامي بين الزوجين سالفي الذكر وولي الزوجة والشاهدين وجمع من المسلمين على كتاب الله وسنة رسوله والمهر المسمى عاليه ونسأل الله السعادة للزوجين في الدارين والذرية الصالحة</div>
+        <div class="footer-text-de">Dieser Vertrag wurde nach den islamischen Ehevorschriften geschlossen und von allen Beteiligten angenommen. Beide Ehepartner bekundeten ihr Einverständnis vor Zeugen.</div>
         <div class="footer-note-center">
           <strong>ملاحظة:</strong> هذا العقد ليس بديلاً عن التسجيل في الدوائر الألمانية المختصة.
           <em>Dieser Vertrag ist kein Ersatz für eine standesamtliche Erklärung.</em>
@@ -368,44 +297,17 @@ function renderContract(contract) {
 }
 
 /* ============================================================
-   Download PDF
+   Print & Save
 ============================================================ */
-function downloadPDF() {
-  const element = $('certificate');
-  const code = printState.contract?.code || 'contract';
-  
-  const btn = document.querySelector('.btn-pdf');
-  if (btn) {
-    btn.textContent = '⏳ جارٍ التحميل...';
-    btn.disabled = true;
-  }
+function printDirect() {
+  window.print();
+}
 
-  document.body.classList.add('pdf-mode');
-
-  const opt = {
-    margin:       0,
-    filename:     `Ehevertrag_${code}.pdf`,
-    image:        { type: 'jpeg', quality: 1 },
-    // شيلنا إعدادات العرض الزايدة عشان نسمح للمكتبة ترسم طبيعي
-    html2canvas:  { scale: 2, useCORS: true, scrollY: 0 }, 
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    pagebreak:    { mode: ['css', 'legacy'] } 
-  };
-
-  html2pdf().set(opt).from(element).save().then(() => {
-    document.body.classList.remove('pdf-mode');
-    if (btn) {
-      btn.textContent = '📄 تحميل PDF (A4)';
-      btn.disabled = false;
-    }
-  }).catch(err => {
-    console.error('PDF Error:', err);
-    document.body.classList.remove('pdf-mode');
-    if (btn) {
-      btn.textContent = '📄 تحميل PDF (A4)';
-      btn.disabled = false;
-    }
-  });
+function saveAsPDF() {
+  alert("💡 للحصول على أفضل جودة PDF:\n1. اختر 'Save as PDF' من قائمة الوجهة (Destination).\n2. تأكد من إزالة علامة الصح من 'Headers and footers'.\n3. اختر حجم الورق A4.");
+  setTimeout(() => {
+    window.print();
+  }, 500);
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -426,3 +328,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     showError('فشل التحميل', err.message);
   }
 });
+
+window.printDirect = printDirect;
+window.saveAsPDF = saveAsPDF;
