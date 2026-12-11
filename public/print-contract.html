@@ -6,9 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>شهادة عقد زواج - Arresalah Zentrum</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/print.css?v=30">
-<!-- مكتبة تحويل الشاشة إلى PDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="./css/print.css?v=40">
 </head>
 <body>
 
@@ -28,11 +26,14 @@
   </div>
 </div>
 
-<!-- شريط الأدوات (زرار واحد بس) -->
+<!-- شريط الأدوات -->
 <div id="toolbar" class="toolbar hidden">
   <div class="toolbar-left">
-    <button onclick="downloadPDF()" class="btn-pdf">
-      📄 تحميل PDF (A4)
+    <button onclick="printDirect()" class="btn-print">
+      🖨 طباعة مباشرة
+    </button>
+    <button onclick="saveAsPDF()" class="btn-pdf">
+      📄 حفظ كـ PDF
     </button>
   </div>
   <div class="toolbar-center">
@@ -52,6 +53,6 @@
   </div>
 </div>
 
-<script src="./js/print.js?v=30"></script>
+<script src="./js/print.js?v=40"></script>
 </body>
 </html>
