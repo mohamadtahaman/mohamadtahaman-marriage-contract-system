@@ -227,7 +227,7 @@ body {
 .footer-note-center em { display: block; direction: ltr; margin-top: 2px; font-size: 9px; }
 
 /* ============================================================
-   Print A4 (Flexbox to fill the whole page)
+   Print A4 (Flexbox to fill the whole page - No Top Gap)
    ============================================================ */
 @media print {
   @page { 
@@ -256,18 +256,29 @@ body {
   
   .certificate { 
     border: 2px solid #1a4d8a !important; 
-    padding: 10mm !important; /* مساحة داخلية ممتازة للطباعة */
+    /* 🔥 تقليل الفراغ العلوي: 3mm فوق، 7mm يمين/شمال، 5mm تحت */
+    padding: 3mm 7mm 5mm 7mm !important; 
     background: #fff !important; 
     width: 100% !important; 
     height: 100% !important; 
     box-sizing: border-box !important; 
-    
-    /* 🔥 السر هنا: الفليكس بوكس عشان يوزع المساحات ويملا الصفحة */
     display: flex !important;
     flex-direction: column !important;
   }
 
-  /* دفع الفوتر لآخر الصفحة عشان ميسيبش فراغ */
+  /* 🔥 إلغاء أي مسافة فوق الهيدر عشان الصور تلزق في الإطار */
+  .cert-header {
+    padding: 0 0 4px 0 !important;
+    margin-bottom: 4px !important;
+    min-height: 0 !important;
+  }
+
+  /* التأكد إن الصور تبدأ من أول الصف */
+  .cert-header-photo { 
+    align-items: flex-start !important; 
+  }
+
+  /* دفع الفوتر لآخر الصفحة عشان ميسيبش فراغ تحت */
   .cert-footer { 
     margin-top: auto !important; 
   }
